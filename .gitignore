@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+.openai/
+node_modules/
+*.log
+.env
+.env.*
+_site/
+dist/
