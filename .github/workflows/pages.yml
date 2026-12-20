@@ -27,15 +27,13 @@ jobs:
         run: |
           node --check content.js
           node --check script.js
-          mkdir -p _site
-          cp index.html styles.css content.js script.js .nojekyll _site/
-          cp -R assets _site/assets
+          node build.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: dist
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
