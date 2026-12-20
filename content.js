@@ -31,7 +31,7 @@ module.exports = {
     aboutHeading: "About me",
     paragraphs: [
       "How can countries like Kazakhstan keep dialogue open when larger powers disagree? In an article for The Diplomat, Bimal Adhikari and I explored that question through President Tokayev’s remarks at the Antalya Diplomacy Forum.",
-      "At Nazarbayev University, I’ve mentored students through the Academic Advising Center and hosted a final exam preparation night for PLS 150. I’m also a member of the Association of Political Science Students."
+      "At Nazarbayev University, I’ve mentored students through the Academic Advising Office and hosted a final exam preparation night for PLS 150. I’m also a member of the Association of Political Science Students."
     ]
   },
 
@@ -43,13 +43,16 @@ module.exports = {
     ],
     // The number on the homepage is calculated from this list.
     honorsTerms: ["Spring 2026", "Fall 2026"],
+    honorsLinks: [
+      { label: "Spring 2026 certificate", url: "assets/documents/deans-list-spring-2026.pdf" }
+    ],
     awards: [
       { title: "“Great Potential” Award", issuer: "Association of Political Science Students", date: "2025" }
     ],
     // Certificates appear automatically once added. A preview or a file is optional.
     certificates: [
-      { title: "Nature for Peace", issuer: "United Nations Development Programme (UNDP)", date: "2026", preview: "", file: "" },
-      { title: "Bridging the Grey Digital Divide: Policies and Practices for Learning Cities", issuer: "UNESCO Institute for Lifelong Learning", date: "2026", preview: "", file: "" }
+      { title: "Nature for Peace", issuer: "United Nations Development Programme (UNDP)", date: "2026", preview: "", file: "assets/documents/nature-for-peace-2026.pdf" },
+      { title: "Bridging the Grey Digital Divide: Policies and Practices for Learning Cities", issuer: "UNESCO Institute for Lifelong Learning", date: "2026", preview: "", file: "assets/documents/unesco-learning-cities-2026.pdf" }
     ]
   },
 
@@ -93,7 +96,7 @@ module.exports = {
   },
 
   leadership: {
-    introduction: "My work in Astana has ranged from mentoring students at Nazarbayev University to leading volunteers at the International Educational Fair.",
+    introduction: "My work in Astana has ranged from mentoring students at Nazarbayev University to leading volunteers at the International Education Fair.",
     roles: [
       {
         id: "pls-150",
@@ -101,27 +104,34 @@ module.exports = {
         organization: "Nazarbayev University Student Government",
         period: "2026",
         description: "I hosted the review night that Student Government organized for students preparing for the PLS 150 final exam.",
-        links: []
+        links: [
+          { label: "Certificate of appreciation", url: "assets/documents/pls-150-final-night-2026.pdf" }
+        ]
       },
       {
         id: "peer-mentorship",
         title: "Mentor",
-        organization: "Academic Advising Center · Nazarbayev University",
-        period: "2026",
+        organization: "Academic Advising Office · Nazarbayev University",
+        period: "Fall 2026",
         description: "I supported students as they settled into university life and helped organize regular activities for mentees.",
         project: "A place to belong",
         reflection: "A regular gathering gives students a familiar place to bring questions, meet other mentees and find someone they can turn to for support.",
-        links: []
+        links: [
+          { label: "Certificate of recognition", url: "assets/documents/aao-mentorship-fall-2026.pdf" }
+        ]
       },
       {
         id: "education-fair",
-        title: "Team Leader",
-        organization: "International Educational Fair (IEF) · Astana",
+        title: "Volunteer Team Leader",
+        organization: "International Education Fair (IEF) · Astana",
         period: "2026",
-        description: "I coordinated volunteers in the masterclass zone and helped the team prepare for the education fair.",
+        description: "On October 17, I led volunteers on the Master Class team and helped coordinate sessions for fair participants.",
         project: "Connecting ambition",
         reflection: "The fair brought prospective students and universities together. Leading the masterclass team taught me how much a visitor’s experience depends on volunteers knowing their roles and where to direct questions.",
-        links: []
+        links: [
+          { label: "Certificate of appreciation", url: "assets/documents/ief-2026-certificate.pdf" },
+          { label: "Letter of recommendation", url: "assets/documents/ief-2026-recommendation.pdf" }
+        ]
       },
       {
         id: "diplomacy-summit",
@@ -133,7 +143,11 @@ module.exports = {
         id: "reading-nation",
         title: "Participant",
         organization: "“Reading Nation” National Reading Marathon",
-        period: "2026"
+        period: "2026",
+        description: "I earned the bronze badge “Талапты оқырман” by reading the first five books of the marathon and sharing my reflections on each one.",
+        links: [
+          { label: "Five-book certificate", url: "assets/documents/reading-nation-2026.pdf" }
+        ]
       },
       {
         id: "events",

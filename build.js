@@ -33,6 +33,15 @@ const nav = key => each(Object.keys(pages).filter(k => k !== "cv"), k =>
 const brand = `<a class="brand" href="index.html" aria-label="${escape(p.name)} home"><span>${escape(p.initials[0])}</span><span>${escape(p.initials.slice(1))}</span></a>`;
 const label = title => `<p class="label">${escape(title)}</p>`;
 const links = list => each(list, link => link.url ? `<a class="under" href="${asset(link.url)}">${escape(link.label)}</a>` : "");
+const documentLinks = (list, subject) => {
+  const items = each(list, link => {
+    if (!link.url) return "";
+    if (!/\.pdf$/i.test(link.url)) return links([link]);
+    return `<a href="${asset(link.url)}" type="application/pdf" aria-label="${escape(link.label)}: ${escape(subject)} (PDF)">
+      ${icon("document")}<span>${escape(link.label)}</span><small>PDF</small></a>`;
+  });
+  return items ? `<div class="documents">${items}</div>` : "";
+};
 const contact = [
   p.email && `<a class="under" href="mailto:${escape(p.email)}">${escape(p.email)}</a>`,
   p.phone && `<a class="under" href="tel:${p.phone.replace(/[^+0-9]/g, "")}">${escape(p.phone)}</a>`,
@@ -79,12 +88,12 @@ function certificates() {
     ${each(academics.certificates, item => `<article>
       ${item.preview ? `<a href="${asset(item.preview)}"><img class="preview" src="${asset(item.preview)}" loading="lazy" alt="${escape(item.title)}"></a>` : ""}
       <h3>${escape(item.title)}</h3><p>${escape([item.issuer, item.date].filter(Boolean).join(" · "))}</p>
-      ${links([{url: item.file, label: "View credential"}])}</article>`)}
+      ${documentLinks([{url: item.file, label: "View certificate"}], item.title)}</article>`)}
     </div></section>`;
 }
 
 function honors() {
-  const dean = {title:"Dean’s List for Academic Excellence", issuer:p.institution, date:academics.honorsTerms.join(" · ")};
+  const dean = {title:"Dean’s List for Academic Excellence", issuer:p.institution, date:academics.honorsTerms.join(" · "), links:academics.honorsLinks};
   return [...(dean.date ? [dean] : []), ...academics.awards];
 }
 
@@ -95,7 +104,8 @@ function academicPage() {
       <p>${escape(p.institution)} · ${escape(p.location)}</p></article>
     </div></section>
     <section class="wrap split" id="awards">${title("Awards &", "honors")}<div class="entries">
-      ${each(honors(), award => `<article><h3>${escape(award.title)}</h3><p class="byline">${escape(award.issuer)}</p><p>${escape(award.date)}</p></article>`)}
+      ${each(honors(), award => `<article><h3>${escape(award.title)}</h3><p class="byline">${escape(award.issuer)}</p><p>${escape(award.date)}</p>
+        ${documentLinks(award.links, award.title)}</article>`)}
     </div></section>
     ${certificates()}
     <section class="wrap split">${title("Fields of", "study")}<div class="entries">
@@ -145,17 +155,17 @@ function leadershipPage() {
       ${each(leadership.roles, role => `<article id="${escape(role.id)}">
         ${label(role.period)}<h3>${escape(role.title)}</h3><p class="byline">${escape(role.organization)}</p>${role.description ? `<p>${escape(role.description)}</p>` : ""}
         ${role.project ? `<details><summary>${escape(role.project)}</summary><p>${escape(role.reflection)}</p></details>` : ""}
-        ${links(role.links)}</article>`)}
+        ${documentLinks(role.links, role.organization)}</article>`)}
     </div></section>
     ${leadership.media.length ? `<section id="media" class="wrap split"><h2>Media</h2><div class="entries">${each(leadership.media, mediaItem)}</div></section>` : ""}`;
 }
 
 function cvPage() {
   const group = (name, contents) => contents ? `<section><h2>${escape(name)}</h2><div>${contents}</div></section>` : "";
-  const entry = (heading, detail, when, url) => `<article>
+  const entry = (heading, detail, when, url, documents) => `<article>
     <div class="cv-row"><h3>${url ? `<a href="${asset(url)}">${escape(heading)}</a>` : escape(heading)}</h3>
       ${when ? `<span>${escape(when)}</span>` : ""}</div>
-    <p>${escape(detail)}</p></article>`;
+    <p>${escape(detail)}</p>${documentLinks(documents, heading)}</article>`;
   return `<div class="wrap resume">
     <div class="resume-top">
       <div>${label("Curriculum vitae")}<h1>${escape(p.name)}</h1><p>${escape(p.location)}</p><div class="cv-contact">${contact}</div></div>
@@ -165,9 +175,9 @@ function cvPage() {
       </div>
     </div>
     ${group("Education", entry(p.institution, p.program + " (" + p.abbreviation + ") · CGPA: " + p.cgpa, p.studyPeriod))}
-    ${group("Experience", each(leadership.roles, role => entry(role.title, role.organization, role.period)))}
+    ${group("Experience", each(leadership.roles, role => entry(role.title, role.organization, role.period, "", role.links)))}
     ${group("Public scholarship", each(research.publications, pub => entry(pub.title, pub.authors + " · " + pub.outlet + " · " + pub.date, "", pub.url)))}
-    ${group("Awards & honors", each(honors(), item => entry(item.title, item.issuer, item.date)))}
+    ${group("Awards & honors", each(honors(), item => entry(item.title, item.issuer, item.date, "", item.links)))}
     ${group("Certifications", each(academics.certificates, c => entry(c.title, c.issuer, c.date, c.file)))}
     ${group("Languages", escape(p.languages.join(" · ")))}
     ${group("References", escape(p.references))}

@@ -23,7 +23,17 @@ Copy a complete item within a list to add another. Remove the leading `//` to ac
 
 ### Attach a paper, certificate or video
 
-Set a project's `links` field to:
+Upload certificates and letters to [assets/documents](assets/documents/). In `content.js`, use `academics.honorsLinks` for a Dean’s List certificate (include the term in the label). For a role or award, add a `links` list to that entry. These links appear on the relevant page and the online CV, and are hidden when printing the CV.
+
+For example, add both files to one leadership role:
+```js
+links: [
+  { label: "Certificate of appreciation", url: "assets/documents/ief-2026-certificate.pdf" },
+  { label: "Letter of recommendation", url: "assets/documents/ief-2026-recommendation.pdf" }
+]
+```
+
+Set a research project's `links` field to:
 ```js
 links: [{ label: "Read the paper", url: "assets/paper.pdf" }]
 ```
