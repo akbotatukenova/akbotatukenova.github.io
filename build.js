@@ -125,7 +125,7 @@ function researchPage() {
         ${links([{label: "Read in " + pub.outlet, url:pub.url}])}
       </article>`)}
     </div></section>` : ""}
-    <section class="wrap split" id="projects">${title("Selected", "work")}<div class="entries">
+    ${research.projects.length ? `<section class="wrap split" id="projects">${title("Selected", "work")}<div class="entries">
       ${each(research.projects, work => `<article id="${escape(work.id)}">
         ${work.cover ? `<img class="cover" alt="${escape(work.coverAlt)}" src="${asset(work.cover)}">` : ""}
         ${label([work.category,work.year].filter(Boolean).join(" · "))}
@@ -135,7 +135,7 @@ function researchPage() {
         ${work.details?.length ? `<details><summary><span>Project notes</span></summary>
           ${each(work.details, d => `<h4>${escape(d.heading)}</h4><p>${escape(d.text)}</p>`)}</details>` : ""}
         ${links(work.links)}</article>`)}
-    </div></section>
+    </div></section>` : ""}
     ${research.questions.length ? `<section class="wrap split"><h2>${escape(research.questionsHeading)}</h2>
       <div class="entries questions">${each(research.questions, q => `<article><p>${escape(q)}</p></article>`)}</div>
     </section>` : ""}`;

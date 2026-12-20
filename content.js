@@ -57,7 +57,7 @@ module.exports = {
   },
 
   research: {
-    introduction: "I write about Kazakhstan’s foreign policy and the role of middle powers in diplomacy. My coursework also explores how public policy affects everyday decisions.",
+    introduction: "I write about Kazakhstan’s foreign policy and the role of middle powers in diplomacy.",
     publications: [
       {
         title: "Bridging Geopolitical Divides: Tokayev’s Message at the Antalya Diplomacy Forum",
@@ -68,31 +68,10 @@ module.exports = {
         summary: "We examine how Kazakhstan’s relationships with competing powers shape its approach to mediation, preventive diplomacy and reform of the UN Security Council."
       }
     ],
-    // Copy an entire {...} entry to add a paper or project. Give each a unique id.
-    projects: [
-      {
-        id: "vaping-research",
-        title: "Beyond the ban",
-        subtitle: "Why youth vaping persists despite restrictions",
-        year: "2026",
-        role: "Group research & presentation",
-        category: "Public policy",
-        description: "Our group examined why teenagers continue to vape when restrictions are in place. We considered how access, behavior and enforcement might affect the results of a ban.",
-        details: [
-          { heading: "Research question", text: "Why does nicotine vaping among teenagers persist despite restrictions, and what would a more effective response need to address?" },
-          { heading: "My contribution", text: "I helped the group assess possible responses to youth vaping and prepare our presentation." },
-          { heading: "Reflection", text: "A ban changes what is legal. To understand whether it changes behavior, I would also want to know where young people obtain vapes and how those sources change after restrictions take effect." }
-        ],
-        cover: "",
-        coverAlt: "",
-        links: [] // e.g. [{ label: "Read the paper", url: "assets/paper.pdf" }]
-      }
-    ],
+    // Empty lists hide these sections. Give each new project a unique id.
+    projects: [],
     questionsHeading: "Questions I want to explore",
-    questions: [
-      "How can policymakers distinguish a fall in reported use from a real change in behavior?",
-      "When a public health policy works in one country, what should another country consider before adopting it?"
-    ]
+    questions: []
   },
 
   leadership: {
