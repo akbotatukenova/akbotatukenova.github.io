@@ -10,11 +10,11 @@
 
 | Change | Where to edit |
 | --- | --- |
-| Name, degree, CGPA, Dean’s List count, languages, location | `profile` in content.js |
-| Email, LinkedIn, other links or a CV PDF | `profile` — blank fields stay hidden |
+| Name, degree, CGPA, languages, location | `profile` in content.js |
+| Email, phone, LinkedIn, other links or the CV PDF | `profile` — blank fields stay hidden |
 | Introduction, illustration, biography and optional portrait | `home` and `profile.photo` |
-| Academic interests, award semesters, certificates | `academics` |
-| Projects, notes, PDFs and research questions | `research` |
+| Academic interests, Dean’s List semesters, awards and certificates | `academics` |
+| Publications, projects, PDFs and research questions | `research` |
 | Roles, leadership projects, images, videos, interviews | `leadership` |
 | Fonts, colors and spacing | First block of [styles.css](styles.css) |
 | Shared labels and layout | [build.js](build.js) and [index.html](index.html) |
@@ -37,7 +37,7 @@ For `leadership.media`, choose from the examples in content.js. Link to a video 
 
 ### CV and design
 
-The CV draws from the same entries as the rest of your portfolio. **View CV → Print / Save PDF** opens the browser print dialog. Leave `profile.cv` blank to keep this version, or provide a PDF to replace the menu link.
+**View CV** opens the HTML résumé, which updates when you change content.js. **Print CV** lets you print or save the current version. **Download PDF** links to the separately prepared, one-page public CV. Replace `assets/Akbota-Tukenova-CV.pdf` when you update your CV, or set `profile.download` to `""` to hide the download. Leave `profile.cv` blank to keep the HTML page in the navigation. The homepage count comes from `academics.honorsTerms`.
 
 Set `--heading` and `--body` in styles.css to change fonts. For example, use `--heading: Georgia, serif;`. The Cormorant Garamond and DM Sans subsets are served locally; license notices are in assets. To replace the AI-generated illustration of Astana, edit `home.artwork` and `home.artworkAlt`.
 

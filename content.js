@@ -11,24 +11,27 @@ module.exports = {
     abbreviation: "PSIR",
     degree: "Undergraduate student",
     cgpa: "3.80",
-    deansList: "2",
-    languages: ["Kazakh", "Russian", "English", "Chinese"],
-    email: "",
+    studyPeriod: "2025 – Present",
+    languages: ["English (C1)", "Russian (C1)", "Kazakh (native)", "Chinese (intermediate)"],
+    references: "Available upon request.",
+    email: "akbota.tukenova@nu.edu.kz",
+    phone: "+7 777 412 12 21",
     linkedIn: "",
     otherLinks: [], // e.g. [{ label: "GitHub", url: "https://github.com/your-account" }]
     cv: "", // Optional: use "assets/my-cv.pdf" to link your own PDF instead.
+    download: "assets/Akbota-Tukenova-CV.pdf", // Set to "" to hide the PDF download.
     photo: "", // Optional portrait beside About me: "assets/portrait.jpg"
     photoAlt: "Akbota Tukenova"
   },
 
   home: {
-    introduction: "I study PSIR at Nazarbayev University. My research explores how policy shapes everyday life. My goal is to work at the United Nations.",
+    introduction: "I study PSIR at Nazarbayev University and write about Kazakhstan’s role in international diplomacy. My goal is to work at the United Nations.",
     artwork: "assets/astana.webp",
     artworkAlt: "Rose ink illustration of the Bayterek monument and the Astana skyline",
     aboutHeading: "About me",
     paragraphs: [
-      "The question that draws me to political science is what happens after a law is passed. In a group project on youth vaping, we asked why teenagers continued to vape despite restrictions. I want to understand where policies fall short and whose experiences can tell us why.",
-      "At Nazarbayev University, I organize events for political science students and mentor peers. Both roles have taught me to ask better questions, listen for what people need and take responsibility for the next step."
+      "How can countries like Kazakhstan keep dialogue open when larger powers disagree? In an article for The Diplomat, Bimal Adhikari and I explored that question through President Tokayev’s remarks at the Antalya Diplomacy Forum.",
+      "At Nazarbayev University, I’ve mentored students through the Academic Advising Center and hosted a final exam preparation night for PLS 150. I’m also a member of the Association of Political Science Students."
     ]
   },
 
@@ -38,16 +41,30 @@ module.exports = {
       { title: "Political science", text: "I’m interested in the gap between a policy as written and what people experience when it takes effect. How can we tell whether a policy works for the people it is meant to reach?" },
       { title: "International relations", text: "I want to understand how countries with different priorities negotiate common goals, and how institutions such as the United Nations help them act on those commitments." }
     ],
-    // Optional. Add specific terms here when ready, e.g. ["Fall 2025", "Spring 2026"].
-    honorsTerms: [],
+    // The number on the homepage is calculated from this list.
+    honorsTerms: ["Spring 2026", "Fall 2026"],
+    awards: [
+      { title: "“Great Potential” Award", issuer: "Association of Political Science Students", date: "2025" }
+    ],
     // Certificates appear automatically once added. A preview or a file is optional.
     certificates: [
-      // { title: "Course title", issuer: "Issuer", date: "2026", preview: "assets/preview.jpg", file: "assets/certificate.pdf" },
+      { title: "Nature for Peace", issuer: "United Nations Development Programme (UNDP)", date: "2026", preview: "", file: "" },
+      { title: "Bridging the Grey Digital Divide: Policies and Practices for Learning Cities", issuer: "UNESCO Institute for Lifelong Learning", date: "2026", preview: "", file: "" }
     ]
   },
 
   research: {
-    introduction: "I’m interested in public policy, especially the distance between the rules governments set and the choices people make.",
+    introduction: "I write about Kazakhstan’s foreign policy and the role of middle powers in diplomacy. My coursework also explores how public policy affects everyday decisions.",
+    publications: [
+      {
+        title: "Bridging Geopolitical Divides: Tokayev’s Message at the Antalya Diplomacy Forum",
+        authors: "Bimal Adhikari and Akbota Tukenova",
+        outlet: "The Diplomat",
+        date: "May 18, 2026",
+        url: "https://thediplomat.com/2026/05/bridging-geopolitical-divides-tokayevs-message-at-the-antalya-diplomacy-forum/",
+        summary: "We examine how Kazakhstan’s relationships with competing powers shape its approach to mediation, preventive diplomacy and reform of the UN Security Council."
+      }
+    ],
     // Copy an entire {...} entry to add a paper or project. Give each a unique id.
     projects: [
       {
@@ -76,35 +93,53 @@ module.exports = {
   },
 
   leadership: {
-    introduction: "I organize student events, mentor peers and coordinate volunteers in Astana. Each role starts with understanding what people need to take part.",
+    introduction: "My work in Astana has ranged from mentoring students at Nazarbayev University to leading volunteers at the International Educational Fair.",
     roles: [
       {
-        id: "events",
-        title: "Head of the Events Department",
-        organization: "Association of Political Science Students",
-        period: "Student leadership",
-        description: "I help plan events where political science students can meet and discuss ideas outside the classroom.",
+        id: "pls-150",
+        title: "Host, PLS 150 Final Exam Preparation Night",
+        organization: "Nazarbayev University Student Government",
+        period: "2026",
+        description: "I hosted the review night that Student Government organized for students preparing for the PLS 150 final exam.",
         links: []
       },
       {
         id: "peer-mentorship",
-        title: "Peer Mentor",
-        organization: "Academic Advising Office · Nazarbayev University",
-        period: "Mentorship",
-        description: "I support students as they navigate university life and help organize regular activities for mentees.",
+        title: "Mentor",
+        organization: "Academic Advising Center · Nazarbayev University",
+        period: "2026",
+        description: "I supported students as they settled into university life and helped organize regular activities for mentees.",
         project: "A place to belong",
         reflection: "A regular gathering gives students a familiar place to bring questions, meet other mentees and find someone they can turn to for support.",
         links: []
       },
       {
         id: "education-fair",
-        title: "Volunteer Team Leader",
-        organization: "International Education Fair · Astana",
-        period: "October 2026",
+        title: "Team Leader",
+        organization: "International Educational Fair (IEF) · Astana",
+        period: "2026",
         description: "I coordinated volunteers in the masterclass zone and helped the team prepare for the education fair.",
         project: "Connecting ambition",
         reflection: "The fair brought prospective students and universities together. Leading the masterclass team taught me how much a visitor’s experience depends on volunteers knowing their roles and where to direct questions.",
         links: []
+      },
+      {
+        id: "diplomacy-summit",
+        title: "Fully Funded Delegate",
+        organization: "Leadership and Diplomacy Summit · Austria",
+        period: "2026"
+      },
+      {
+        id: "reading-nation",
+        title: "Participant",
+        organization: "“Reading Nation” National Reading Marathon",
+        period: "2026"
+      },
+      {
+        id: "events",
+        title: "Member",
+        organization: "Association of Political Science Students · Nazarbayev University",
+        period: "2025 – Present"
       }
     ],
     // Photos, videos and links appear on Leadership. Uncomment or copy an example.

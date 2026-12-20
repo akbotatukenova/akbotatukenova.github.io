@@ -115,7 +115,23 @@ figcaption p { font-size:1rem; font-weight:400 }
 .resume h1 { font-size:clamp(3.25rem,6vw,5.3rem); margin-bottom:.6rem }
 .resume section { border-top:1px solid var(--line); padding-block:2rem; display:grid; grid-template-columns:25% 1fr; gap:1rem }
 .resume h2 { font-size:2rem; color:var(--wine); font-style:italic }
-.resume h3 { font-size:1.65rem; margin-bottom:.6rem }
+.cv-actions { display:flex; gap:.7rem; flex-wrap:wrap; justify-content:flex-end }
+.cv-actions .btn { min-width:0; padding:.8rem 1rem }
+.cv-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem 1rem }
+.cv-row span { color:var(--wine); font-size:.925rem; flex:none }
+.resume h3 { font-size:1.65rem; text-wrap:pretty }
+.resume h3 a { text-decoration:underline; text-decoration-color:#cea9b4; text-decoration-thickness:1px; text-underline-offset:.17em }
+.resume h3 a:hover { color:var(--wine); text-decoration-color:currentColor }
+.resume section p { color:var(--text); line-height:1.45 }
+.resume .under { margin-top:.2rem }
+#contact, .cv-contact { display:flex; flex-wrap:wrap; gap:.45rem 1.25rem; overflow-wrap:anywhere }
+#contact a, .cv-contact a { margin-right:0 }
+.cv-contact { margin-top:.35rem }
+a[href^="tel:"] { white-space:nowrap }
+@media (max-width:62rem) {
+  .cv-actions { justify-content:start; margin-top:1.2rem }
+  .resume-top { display:block }
+}
 .resume article + article { margin-top:1.6rem }
 .resume p { margin-top:.3rem }
 footer { border-top:1px solid var(--line) }
@@ -183,8 +199,9 @@ footer { border-top:1px solid var(--line) }
   .label { font-size:.75rem }
   .resume section { display:block }
   .resume-top { display:block }
-  .resume h2, .resume .print { margin-bottom:1.4rem }
-  .resume .print { margin-top:1rem }
+  .resume h2 { margin-bottom:1.4rem }
+  .cv-row { flex-direction:column-reverse; gap:.25rem }
+  .cv-actions .btn { font-size:.9rem; padding:.75rem }
   .footer-inner { gap:1rem; font-size:.8rem }
   .footer-inner .brand { font-size:2rem }
   #contact { order:4; margin-left:0 }
@@ -200,17 +217,20 @@ footer { border-top:1px solid var(--line) }
 }
 @page { margin:14mm; size:A4 }
 @media print {
-  .masthead, footer, .print, .skip, .actions, .emblem { display:none }
+  .masthead, footer, .cv-actions, .skip, .actions, .emblem { display:none }
   body { background:#fff; font-size:10.5pt; line-height:1.4 }
   .wrap { width:100% }
-  .resume { padding:0 }
-  .resume-top { margin-bottom:12pt }
-  .resume .label { margin-bottom:4pt; font-size:8pt }
-  .resume h1 { font-size:35pt; margin:0 }
-  .resume h2 { font-size:18pt; margin:0 }
-  .resume h3 { font-size:14pt; margin-bottom:3pt }
-  .resume p, .resume .under { font-size:10.5pt; margin-top:2pt }
-  .resume section { padding-block:11pt; display:grid; grid-template-columns:22% 1fr }
-  .resume article + article { margin-top:10pt }
+  .resume { padding:0; line-height:1.28; font-size:10pt }
+  .resume-top { margin-bottom:9pt }
+  .resume .label { display:none }
+  .resume h1 { font-size:30pt; margin:0 0 4pt }
+  .resume-top p, .resume-top .under { display:inline-block; margin-right:1em }
+  .cv-contact { display:inline }
+  .resume h2 { font-size:14.5pt; margin:0 }
+  .resume h3 { font-family:var(--body); font-weight:700; font-size:10.5pt; margin:0; line-height:1.25; letter-spacing:normal; -webkit-text-stroke:0 }
+  .resume p, .resume .under, .cv-row span { font-size:9.5pt; margin-top:1pt; line-height:1.25 }
+  .cv-row { flex-direction:row; gap:6pt }
+  .resume section { padding-block:7pt; display:grid; grid-template-columns:22% 1fr; gap:9pt }
+  .resume article + article { margin-top:6pt }
   article { break-inside:avoid }
 }
