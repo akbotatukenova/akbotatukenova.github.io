@@ -41,10 +41,10 @@ module.exports = {
       { title: "Political science", text: "I’m interested in the gap between a policy as written and what people experience when it takes effect. How can we tell whether a policy works for the people it is meant to reach?" },
       { title: "International relations", text: "I want to understand how countries with different priorities negotiate common goals, and how institutions such as the United Nations help them act on those commitments." }
     ],
-    // The number on the homepage is calculated from this list.
-    honorsTerms: ["Spring 2026", "Fall 2026"],
-    honorsLinks: [
-      { label: "Spring 2026 certificate", url: "assets/documents/deans-list-spring-2026.pdf" }
+    // Newest first. Adding a file automatically replaces the ceremony note.
+    honorsTerms: [
+      { term: "Fall 2026", file: "", note: "I expect to receive my certificate at the ceremony in March or April 2027." },
+      { term: "Spring 2026", file: "assets/documents/deans-list-spring-2026.pdf" }
     ],
     awards: [
       { title: "“Great Potential” Award", issuer: "Association of Political Science Students", date: "2025" }

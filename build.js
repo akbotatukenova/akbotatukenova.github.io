@@ -93,8 +93,13 @@ function certificates() {
 }
 
 function honors() {
-  const dean = {title:"Dean’s List for Academic Excellence", issuer:p.institution, date:academics.honorsTerms.join(" · "), links:academics.honorsLinks};
-  return [...(dean.date ? [dean] : []), ...academics.awards];
+  const terms = academics.honorsTerms.map(({term, file, note}) => ({
+    id: "deans-list-" + term.toLowerCase().replace(/\s+/g, "-"),
+    title: "Dean’s List for Academic Excellence", issuer: p.institution, date: term,
+    note: file ? "" : note,
+    links: file ? [{ label: term + " certificate", url: file }] : []
+  }));
+  return [...terms, ...academics.awards];
 }
 
 function academicPage() {
@@ -104,7 +109,9 @@ function academicPage() {
       <p>${escape(p.institution)} · ${escape(p.location)}</p></article>
     </div></section>
     <section class="wrap split" id="awards">${title("Awards &", "honors")}<div class="entries">
-      ${each(honors(), award => `<article><h3>${escape(award.title)}</h3><p class="byline">${escape(award.issuer)}</p><p>${escape(award.date)}</p>
+      ${each(honors(), award => `<article${award.id ? ` id="${escape(award.id)}"` : ""}>
+        ${label(award.date)}<h3>${escape(award.title)}</h3><p class="byline">${escape(award.issuer)}</p>
+        ${award.note ? `<p>${escape(award.note)}</p>` : ""}
         ${documentLinks(award.links, award.title)}</article>`)}
     </div></section>
     ${certificates()}

@@ -23,7 +23,9 @@ Copy a complete item within a list to add another. Remove the leading `//` to ac
 
 ### Attach a paper, certificate or video
 
-Upload certificates and letters to [assets/documents](assets/documents/). In `content.js`, use `academics.honorsLinks` for a Dean’s List certificate (include the term in the label). For a role or award, add a `links` list to that entry. These links appear on the relevant page and the online CV, and are hidden when printing the CV.
+Upload certificates and letters to [assets/documents](assets/documents/). In `content.js`, each Dean’s List semester has its own entry in `academics.honorsTerms`. When the Fall 2026 certificate arrives, set its `file` to the uploaded path, for example `"assets/documents/deans-list-fall-2026.pdf"`. The certificate link replaces the ceremony note automatically.
+
+For a role or other award, add a `links` list to that entry. These links appear on the relevant page and the online CV, and are hidden when printing the CV.
 
 For example, add both files to one leadership role:
 ```js
