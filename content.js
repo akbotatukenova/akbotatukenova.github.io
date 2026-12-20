@@ -25,7 +25,7 @@ module.exports = {
   },
 
   home: {
-    introduction: "I study PSIR at Nazarbayev University and write about Kazakhstan’s role in international diplomacy. My goal is to work at the United Nations.",
+    introduction: "I’m an aspiring researcher and a sophomore at Nazarbayev University, majoring in Political Science and International Relations.",
     artwork: "assets/astana.webp",
     artworkAlt: "Rose ink illustration of the Bayterek monument and the Astana skyline",
     aboutHeading: "About me",
