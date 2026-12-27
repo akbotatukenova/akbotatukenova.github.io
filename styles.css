@@ -78,7 +78,7 @@ dt { font-size:.75rem; letter-spacing:.15em }
 dd { font:clamp(1.38rem,1.78vw,1.85rem)/1.12 var(--heading); color:var(--ink); letter-spacing:-.024em; -webkit-text-stroke:.45px; font-variant-numeric:lining-nums }
 .highlights div:nth-child(-n+2) dd { font-size:clamp(2rem,2.4vw,2.5rem) }
 
-.intro, .split, .resume { padding-block:clamp(3.5rem,6vw,6.5rem) }
+.intro, .split, .records, .resume { padding-block:clamp(3.5rem,6vw,6.5rem) }
 .intro { display:flex; align-items:center; justify-content:space-between; gap:2rem }
 .intro .lead { max-width:36em }
 .emblem { width:clamp(10rem,16vw,15rem); display:grid; place-items:center; aspect-ratio:1; border:1px solid #d9b4bf; border-radius:50%; color:var(--wine); background:var(--blush); outline:1px solid var(--line); outline-offset:.7rem; margin-right:4%; flex:none }
@@ -115,7 +115,7 @@ details p:last-child { margin-bottom:0 }
 details h4 { color:var(--ink); font-size:1rem; margin:1em 0 0 }
 details h4 + p { margin-top:.25rem!important }
 .questions p { font:1.85rem/1.26 var(--heading); color:var(--wine); margin:0; -webkit-text-stroke:.25px }
-.preview, .cover, figure img, video { max-height:30rem; margin-bottom:1.5rem }
+.cover, figure img, video { max-height:30rem; margin-bottom:1.5rem }
 figcaption { font-weight:700 }
 figcaption p { font-size:1rem; font-weight:400 }
 .resume { max-width:64rem; overflow-wrap:anywhere }
@@ -200,7 +200,7 @@ footer { border-top:1px solid var(--line) }
   .split h2 { margin-bottom:1.85rem }
   .prose, .entries { font-size:1rem }
   .portrait { margin-bottom:2rem }
-  .intro, .split, .resume { padding-block:2.9rem }
+  .intro, .split, .records, .resume { padding-block:2.9rem }
   .intro h1 { font-size:clamp(3.4rem,14vw,5rem) }
   .intro .lead { margin-top:1.15rem }
   .emblem { display:none }
@@ -243,20 +243,51 @@ footer { border-top:1px solid var(--line) }
   article { break-inside:avoid }
 }
 
-.event-photo { float:right; width:32%; max-width:12rem; margin:0 0 1rem 1.45rem }
-.event-photo img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:.45rem }
-[data-zoom] { cursor:zoom-in }
-.entries .documents { clear:both; gap:1rem; padding-top:.45rem }
-.documents a.proof { display:flex; flex-direction:column; align-items:flex-start; width:min(12rem, 100%); font-size:.85rem }
-.proof img { width:100%; height:9rem; object-fit:contain; background:white; padding:.38rem; border:1px solid var(--line); border-radius:.4rem; box-shadow:0 3px 10px #4013240b }
-.proof:hover img { border-color:var(--rose) }
+/* One row per award or role. Keep previews small; open originals on demand. */
+.records { border-top:1px solid var(--line); --thumb-width:7rem; --thumb-height:5rem }
+.records h2 { margin-bottom:clamp(1.9rem,3.4vw,3rem) }
+.records .entries { max-width:none }
+.record {
+  display:grid; align-items:start; column-gap:clamp(1.5rem,4vw,4rem);
+  grid-template-columns:clamp(11rem,17vw,13rem) minmax(0,1fr) max-content;
+  scroll-margin-top:2rem; overflow-wrap:anywhere;
+}
+.record-copy { grid-column:2; grid-row:1; max-width:43rem }
+.record .label { grid-column:3; grid-row:1; margin:.45rem 0 0; letter-spacing:.11em }
+.thumbnails { grid-column:1; grid-row:1; display:flex; align-items:flex-start; flex-wrap:wrap; gap:.75rem; padding-top:.18rem }
+.thumbnails a { display:block; max-width:100%; cursor:zoom-in; border-radius:.25rem }
+.thumbnails img {
+  width:auto; max-width:min(100%,var(--thumb-width)); max-height:var(--thumb-height);
+  background:white; border:1px solid var(--line); border-radius:inherit; box-shadow:0 2px 6px #40132410;
+}
+.thumbnails a:hover img { border-color:var(--rose) }
+.event-photo img { max-height:6rem }
+.thumbnails:has(.event-photo) { display:grid; grid-template-columns:auto auto; justify-content:start; gap:.75rem }
+.thumbnails .event-photo { grid-row:span 2 }
+.thumbnails:has(.event-photo) .proof img { max-height:4rem }
+@media (max-width:62rem) {
+  .record { grid-template-columns:10.75rem minmax(0,1fr); grid-template-rows:auto 1fr }
+  .record .label { grid-column:2; grid-row:1; margin:0 0 .45rem }
+  .record-copy { grid-row:2 }
+  .thumbnails { grid-row:1 / 3 }
+}
+@media (max-width:47rem) {
+  .records { --thumb-width:4.75rem; --thumb-height:3.5rem }
+  .record { grid-template-columns:min(22%,var(--thumb-width)) minmax(0,1fr); column-gap:clamp(.85rem,4vw,1.6rem) }
+  .record h3 { font-size:clamp(1.45rem,5.6vw,1.95rem); line-height:1.12; text-wrap:pretty }
+  .record-copy, .record .byline { font-size:.94rem; line-height:1.55 }
+  .record .byline { font-size:.87rem }
+  .record .label { font-size:.69rem }
+  .record .thumbnails { display:flex; flex-direction:column; gap:.65rem }
+  .record .thumbnails img { max-height:var(--thumb-height) }
+  .record .event-photo img { max-height:4.5rem }
+  .record:not(:has(.thumbnails)) > * { grid-column:1 / -1 }
+  .records .entries > .record + .record { padding-top:1.75rem; margin-top:1.75rem }
+  .record details { padding-inline:.8rem }
+  .record summary { font-size:.9rem; gap:.4rem }
+}
 .viewer { border:none; border-radius:.5rem; padding:.8rem; background:var(--paper); color:var(--wine); max-width:96vw }
 .viewer::backdrop { background:#26131fd9 }
 .viewer img { max-width:90vw; max-height:76dvh; margin:auto }
 .viewer div { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:.5rem }
 .viewer button { margin-left:auto; padding:.4rem .7rem; font-weight:bold }
-@media(max-width:36rem) {
-  .event-photo { width:34%; margin:0 0 .65rem .85rem }
-  .entries .documents:has(.proof + .proof) .proof { width:calc(50% - .5rem) }
-  .proof img { height:7.8rem }
-}

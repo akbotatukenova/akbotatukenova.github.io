@@ -4,6 +4,7 @@ const path = require("node:path");
 const { profile: p, home, academics, research, leadership } = require("./content.js");
 
 const template = fs.readFileSync("index.html", "utf8");
+const styleVersion = require("node:crypto").createHash("sha256").update(fs.readFileSync("styles.css")).digest("hex").slice(0, 10);
 const escape = text => String(text ?? "").replace(/[&<>"']/g,
   c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const each = (list, render) => (list || []).map(render).join("");
@@ -33,22 +34,40 @@ const nav = key => each(Object.keys(pages).filter(k => k !== "cv"), k =>
 const brand = `<a class="brand" href="index.html" aria-label="${escape(p.name)} home"><span>${escape(p.initials[0])}</span><span>${escape(p.initials.slice(1))}</span></a>`;
 const label = title => `<p class="label">${escape(title)}</p>`;
 const links = list => each(list, link => link.url ? `<a class="under" href="${asset(link.url)}">${escape(link.label)}</a>` : "");
-const photoLink = (src, alt) => `<a class="event-photo" href="${asset(src)}" data-zoom><img src="${asset(src)}" alt="${escape(alt)}"></a>`;
-const documentLinks = (list, subject, compact = false) => {
+const documentLinks = (list, subject) => {
   const items = each(list, link => {
     if (!link.url) return "";
-    const preview = link.url.replace(/^assets\/documents\/(.+)\.pdf$/, "assets/gallery/$1.webp");
-    if (!compact && preview !== link.url && fs.existsSync(preview)) {
-      return `<a class="proof" href="${asset(link.url)}" data-zoom aria-label="${escape(link.label)}: ${escape(subject)}">
-        <img src="${asset(preview)}" alt="${escape(link.label)}: ${escape(subject)}">
-        <span>${escape(link.label)}</span></a>`;
-    }
     if (!/\.pdf$/i.test(link.url)) return links([link]);
     return `<a href="${asset(link.url)}" type="application/pdf" aria-label="${escape(link.label)}: ${escape(subject)} (PDF)">
       ${icon("document")}<span>${escape(link.label)}</span><small>PDF</small></a>`;
   });
   return items ? `<div class="documents">${items}</div>` : "";
 };
+
+// Keep each thumbnail in the same row as its description, even when text wraps.
+function record({id, title, issuer, date, photo, photoAlt, links = []}, body = "") {
+  const images = [];
+  const otherLinks = [];
+  if (photo) images.push({src: photo, alt: photoAlt || title});
+  for (const link of links) {
+    const match = link.url?.match(/^assets\/documents\/(.+)\.pdf$/i);
+    const preview = match && `assets/gallery/${match[1]}.webp`;
+    const src = link.preview || (preview && fs.existsSync(preview) && preview);
+    if (src) images.push({src, url: link.url, alt: `${link.label}: ${issuer} · ${title}`});
+    else otherLinks.push(link);
+  }
+  return `<article class="record"${id ? ` id="${escape(id)}"` : ""}>
+    ${images.length ? `<div class="thumbnails">${each(images, image =>
+      `<a class="${image.url ? 'proof' : 'event-photo'}" href="${asset(image.url || image.src)}" data-zoom title="${escape(image.alt)}">
+        <img src="${asset(image.src)}" alt="${escape(image.alt)}"></a>`)}</div>` : ""}
+    <div class="record-copy">
+      <h3>${escape(title)}</h3>
+      <p class="byline">${escape(issuer)}</p>
+      ${body}${documentLinks(otherLinks, title)}
+    </div>
+    ${date ? label(date) : ""}
+  </article>`;
+}
 const contact = [
   p.email && `<a class="under" href="mailto:${escape(p.email)}">${escape(p.email)}</a>`,
   p.phone && `<a class="under" href="tel:${p.phone.replace(/[^+0-9]/g, "")}">${escape(p.phone)}</a>`,
@@ -91,11 +110,10 @@ function homePage() {
 
 function certificates() {
   if (!academics.certificates.length) return "";
-  return `<section id="certificates" class="wrap split"><h2>Certificates</h2><div class="entries">
-    ${each(academics.certificates, item => `<article>
-      ${item.preview ? `<a href="${asset(item.preview)}"><img class="preview" src="${asset(item.preview)}" loading="lazy" alt="${escape(item.title)}"></a>` : ""}
-      <h3>${escape(item.title)}</h3><p>${escape([item.issuer, item.date].filter(Boolean).join(" · "))}</p>
-      ${documentLinks([{url: item.file, label: "View certificate"}], item.title, !!item.preview)}</article>`)}
+  return `<section id="certificates" class="wrap records"><h2>Certificates</h2><div class="entries">
+    ${each(academics.certificates, item => record({
+      ...item, links: [{url: item.file, preview: item.preview, label: "Certificate"}]
+    }))}
     </div></section>`;
 }
 
@@ -115,11 +133,8 @@ function academicPage() {
       <article>${label([p.degree, p.studyPeriod].filter(Boolean).join(" · "))}<h3>${escape(p.program)} (${escape(p.abbreviation)})</h3>
       <p>${escape(p.institution)} · ${escape(p.location)}</p></article>
     </div></section>
-    <section class="wrap split" id="awards">${title("Awards &", "honors")}<div class="entries">
-      ${each(honors(), award => `<article${award.id ? ` id="${escape(award.id)}"` : ""}>
-        ${label(award.date)}<h3>${escape(award.title)}</h3><p class="byline">${escape(award.issuer)}</p>
-        ${award.note ? `<p>${escape(award.note)}</p>` : ""}
-        ${documentLinks(award.links, award.title)}</article>`)}
+    <section class="wrap records" id="awards">${title("Awards &", "honors")}<div class="entries">
+      ${each(honors(), award => record(award, award.note ? `<p>${escape(award.note)}</p>` : ""))}
     </div></section>
     ${certificates()}
     <section class="wrap split">${title("Fields of", "study")}<div class="entries">
@@ -165,12 +180,10 @@ function mediaItem(item) {
 
 function leadershipPage() {
   return intro("leadership", leadership, "people") + `
-    <section class="wrap split" id="experience"><h2>Experience</h2><div class="entries">
-      ${each(leadership.roles, role => `<article id="${escape(role.id)}">
-        ${role.photo ? photoLink(role.photo, role.photoAlt) : ""}
-        ${label(role.period)}<h3>${escape(role.title)}</h3><p class="byline">${escape(role.organization)}</p>${role.description ? `<p>${escape(role.description)}</p>` : ""}
-        ${role.project ? `<details><summary>${escape(role.project)}</summary><p>${escape(role.reflection)}</p></details>` : ""}
-        ${documentLinks(role.links, role.organization)}</article>`)}
+    <section class="wrap records" id="experience"><h2>Experience</h2><div class="entries">
+      ${each(leadership.roles, role => record({...role, date: role.period, issuer: role.organization}, `
+        ${role.description ? `<p>${escape(role.description)}</p>` : ""}
+        ${role.project ? `<details><summary>${escape(role.project)}</summary><p>${escape(role.reflection)}</p></details>` : ""}`))}
     </div></section>
     ${leadership.media.length ? `<section id="media" class="wrap split"><h2>Media</h2><div class="entries">${each(leadership.media, mediaItem)}</div></section>` : ""}`;
 }
@@ -180,7 +193,7 @@ function cvPage() {
   const entry = (heading, detail, when, url, documents) => `<article>
     <div class="cv-row"><h3>${url ? `<a href="${asset(url)}">${escape(heading)}</a>` : escape(heading)}</h3>
       ${when ? `<span>${escape(when)}</span>` : ""}</div>
-    <p>${escape(detail)}</p>${documentLinks(documents, heading, true)}</article>`;
+    <p>${escape(detail)}</p>${documentLinks(documents, heading)}</article>`;
   return `<div class="wrap resume">
     <div class="resume-top">
       <div>${label("Curriculum vitae")}<h1>${escape(p.name)}</h1><p>${escape(p.location)}</p><div class="cv-contact">${contact}</div></div>
@@ -206,7 +219,7 @@ for (const [key, render] of Object.entries(bodies)) {
   const values = {
     title: escape(key === "home" ? p.name + " | " + p.program : pages[key] + " | " + p.name),
     description: escape(info[key]?.introduction || p.name + " · " + p.program + " · " + p.institution),
-    name: escape(p.name), page: key, year: new Date().getFullYear(),
+    name: escape(p.name), page: key, year: new Date().getFullYear(), styleVersion,
     cv: asset(p.cv) || href("cv"), cvCurrent: key === "cv" ? 'aria-current="page"' : '',
     brand, document: icon("document"), navigation:nav(key), body:render(),
     contact: contact ? `<div id="contact">${contact}</div>` : ""
