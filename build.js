@@ -140,7 +140,13 @@ function academicPage() {
     ${certificates()}
     <section class="wrap split">${title("Fields of", "study")}<div class="entries">
       ${each(academics.fields, f => `<article><h3>${escape(f.title)}</h3><p>${escape(f.text)}</p></article>`)}
-      ${p.languages.length ? `<article><h3>Languages</h3><p>${escape(p.languages.join(" · "))}</p></article>` : ""}
+      ${p.languages.length ? `<article id="languages"><h3>Languages</h3><p>${escape(p.languages.join(" · "))}</p>
+        <h4 class="byline" style="margin-top:1.25rem">Mandarin coursework at Nazarbayev University</h4>
+        <dl style="margin-top:.5rem; font-size:1rem">
+          ${each(academics.mandarinCourses, item => `<div style="display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; border-bottom:1px solid var(--line)">
+            <dt>${escape(item.course)}</dt><dd class="byline">${escape(item.result)}</dd>
+          </div>`)}
+        </dl></article>` : ""}
       ${buttons([["research", "book","Explore research"]])}</div>
     </section>`;
 }
