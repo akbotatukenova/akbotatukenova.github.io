@@ -104,9 +104,9 @@ module.exports = {
         title: "Volunteer Team Leader",
         organization: "International Education Fair (IEF) · Astana",
         period: "2026",
-        description: "On October 17, I led volunteers on the Master Class team and helped coordinate sessions for fair participants.",
-        project: "Connecting ambition",
-        reflection: "The fair brought prospective students and universities together. Leading the masterclass team taught me how much a visitor’s experience depends on volunteers knowing their roles and where to direct questions.",
+        photo: "assets/gallery/ief-portrait.webp",
+        photoAlt: "Akbota Tukenova holding her team badge at the 2026 International Education Fair in Astana",
+        description: "I led the masterclass team at the International Education Fair in Astana. My team coordinated with university representatives to make sure their presentations ran smoothly. I had the pleasure of working with representatives from Tsinghua University, The Chinese University of Hong Kong (CUHK), and other leading universities.",
         links: [
           { label: "Certificate of appreciation", url: "assets/documents/ief-2026-certificate.pdf" },
           { label: "Letter of recommendation", url: "assets/documents/ief-2026-recommendation.pdf" }

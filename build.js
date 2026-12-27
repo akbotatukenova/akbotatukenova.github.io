@@ -33,9 +33,16 @@ const nav = key => each(Object.keys(pages).filter(k => k !== "cv"), k =>
 const brand = `<a class="brand" href="index.html" aria-label="${escape(p.name)} home"><span>${escape(p.initials[0])}</span><span>${escape(p.initials.slice(1))}</span></a>`;
 const label = title => `<p class="label">${escape(title)}</p>`;
 const links = list => each(list, link => link.url ? `<a class="under" href="${asset(link.url)}">${escape(link.label)}</a>` : "");
-const documentLinks = (list, subject) => {
+const photoLink = (src, alt) => `<a class="event-photo" href="${asset(src)}" data-zoom><img src="${asset(src)}" alt="${escape(alt)}"></a>`;
+const documentLinks = (list, subject, compact = false) => {
   const items = each(list, link => {
     if (!link.url) return "";
+    const preview = link.url.replace(/^assets\/documents\/(.+)\.pdf$/, "assets/gallery/$1.webp");
+    if (!compact && preview !== link.url && fs.existsSync(preview)) {
+      return `<a class="proof" href="${asset(link.url)}" data-zoom aria-label="${escape(link.label)}: ${escape(subject)}">
+        <img src="${asset(preview)}" alt="${escape(link.label)}: ${escape(subject)}">
+        <span>${escape(link.label)}</span></a>`;
+    }
     if (!/\.pdf$/i.test(link.url)) return links([link]);
     return `<a href="${asset(link.url)}" type="application/pdf" aria-label="${escape(link.label)}: ${escape(subject)} (PDF)">
       ${icon("document")}<span>${escape(link.label)}</span><small>PDF</small></a>`;
@@ -88,7 +95,7 @@ function certificates() {
     ${each(academics.certificates, item => `<article>
       ${item.preview ? `<a href="${asset(item.preview)}"><img class="preview" src="${asset(item.preview)}" loading="lazy" alt="${escape(item.title)}"></a>` : ""}
       <h3>${escape(item.title)}</h3><p>${escape([item.issuer, item.date].filter(Boolean).join(" · "))}</p>
-      ${documentLinks([{url: item.file, label: "View certificate"}], item.title)}</article>`)}
+      ${documentLinks([{url: item.file, label: "View certificate"}], item.title, !!item.preview)}</article>`)}
     </div></section>`;
 }
 
@@ -160,6 +167,7 @@ function leadershipPage() {
   return intro("leadership", leadership, "people") + `
     <section class="wrap split" id="experience"><h2>Experience</h2><div class="entries">
       ${each(leadership.roles, role => `<article id="${escape(role.id)}">
+        ${role.photo ? photoLink(role.photo, role.photoAlt) : ""}
         ${label(role.period)}<h3>${escape(role.title)}</h3><p class="byline">${escape(role.organization)}</p>${role.description ? `<p>${escape(role.description)}</p>` : ""}
         ${role.project ? `<details><summary>${escape(role.project)}</summary><p>${escape(role.reflection)}</p></details>` : ""}
         ${documentLinks(role.links, role.organization)}</article>`)}
@@ -172,7 +180,7 @@ function cvPage() {
   const entry = (heading, detail, when, url, documents) => `<article>
     <div class="cv-row"><h3>${url ? `<a href="${asset(url)}">${escape(heading)}</a>` : escape(heading)}</h3>
       ${when ? `<span>${escape(when)}</span>` : ""}</div>
-    <p>${escape(detail)}</p>${documentLinks(documents, heading)}</article>`;
+    <p>${escape(detail)}</p>${documentLinks(documents, heading, true)}</article>`;
   return `<div class="wrap resume">
     <div class="resume-top">
       <div>${label("Curriculum vitae")}<h1>${escape(p.name)}</h1><p>${escape(p.location)}</p><div class="cv-contact">${contact}</div></div>

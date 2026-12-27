@@ -40,3 +40,28 @@ if (document.body.classList.contains("page-home")) {
   const anchor = location.hash.slice(1);
   if (Object.hasOwn(formerSections, anchor)) location.replace(formerSections[anchor] + ".html#" + anchor);
 }
+
+// Linked originals remain accessible without JavaScript.
+if (document.querySelector("[data-zoom]") && window.HTMLDialogElement) {
+  const viewer = document.createElement("dialog");
+  viewer.className = "viewer";
+  viewer.innerHTML = '<img alt=""><div><a class="under"></a><button type="button">Close ×</button></div>';
+  document.body.append(viewer);
+  const picture = viewer.querySelector("img");
+  const original = viewer.querySelector("a");
+  viewer.querySelector("button").onclick = () => viewer.close();
+  viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+  document.querySelectorAll("[data-zoom]").forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = link.querySelector("img");
+      picture.src = image.src;
+      picture.alt = image.alt;
+      viewer.setAttribute("aria-label", image.alt);
+      original.href = link.href;
+      original.textContent = link.classList.contains("proof") ? "Open original PDF" : "Full photo";
+      viewer.showModal();
+    });
+  });
+}
