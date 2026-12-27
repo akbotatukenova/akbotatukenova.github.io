@@ -45,8 +45,8 @@ const documentLinks = (list, subject) => {
 };
 
 // Keep each thumbnail in the same row as its description, even when text wraps.
-function record({id, title, issuer, date, photo, photoAlt, links = []}, body = "") {
-  const images = [];
+function record({id, title, issuer, date, photo, photoAlt, photos = [], links = []}, body = "") {
+  const images = [...photos];
   const otherLinks = [];
   if (photo) images.push({src: photo, alt: photoAlt || title});
   for (const link of links) {
@@ -183,6 +183,7 @@ function leadershipPage() {
     <section class="wrap records" id="experience"><h2>Experience</h2><div class="entries">
       ${each(leadership.roles, role => record({...role, date: role.period, issuer: role.organization}, `
         ${role.description ? `<p>${escape(role.description)}</p>` : ""}
+        ${role.detail ? `<p>${escape(role.detail)}</p>` : ""}
         ${role.project ? `<details><summary>${escape(role.project)}</summary><p>${escape(role.reflection)}</p></details>` : ""}`))}
     </div></section>
     ${leadership.media.length ? `<section id="media" class="wrap split"><h2>Media</h2><div class="entries">${each(leadership.media, mediaItem)}</div></section>` : ""}`;

@@ -291,3 +291,12 @@ footer { border-top:1px solid var(--line) }
 .viewer img { max-width:90vw; max-height:76dvh; margin:auto }
 .viewer div { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:.5rem }
 .viewer button { margin-left:auto; padding:.4rem .7rem; font-weight:bold }
+
+/* Keep landscape photos paired above their certificate. */
+@media (min-width:47.01rem) {
+  .record .thumbnails:has(.event-photo + .event-photo) {
+    grid-template-columns:repeat(2,minmax(0,5.5rem)); gap:.5rem;
+  }
+  .thumbnails:has(.event-photo + .event-photo) .event-photo { grid-row:auto }
+  .thumbnails:has(.event-photo + .event-photo) .proof { grid-column:1 / -1 }
+}

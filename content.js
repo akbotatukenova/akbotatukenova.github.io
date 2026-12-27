@@ -83,6 +83,7 @@ module.exports = {
         organization: "Nazarbayev University Student Government",
         period: "2026",
         description: "I hosted the review night that Student Government organized for students preparing for the PLS 150 final exam.",
+        detail: "The Association of Political Science Students (APSS) selected me to host the session. As a first-year student in Spring 2026, I earned an A in PLS 150 with a final score of 100/100. I prepared and delivered a review presentation, then answered students’ questions about the course material.",
         links: [
           { label: "Certificate of appreciation", url: "assets/documents/pls-150-final-night-2026.pdf" }
         ]
@@ -92,7 +93,11 @@ module.exports = {
         title: "Mentor",
         organization: "Academic Advising Office · Nazarbayev University",
         period: "Fall 2026",
-        description: "I supported students as they settled into university life and helped organize regular activities for mentees.",
+        description: "Throughout Fall 2026, I met weekly with five first-year students to help them adjust to life at Nazarbayev University. Our meetings gave them a regular opportunity to ask questions and talk through the challenges of their first semester.",
+        photos: [
+          { src: "assets/gallery/IMG_5181.webp", alt: "Akbota with two mentees on campus in Fall 2026" },
+          { src: "assets/gallery/IMG_5182.webp", alt: "Akbota with three mentees at a weekly meeting" }
+        ],
         project: "A place to belong",
         reflection: "A regular gathering gives students a familiar place to bring questions, meet other mentees and find someone they can turn to for support.",
         links: [
