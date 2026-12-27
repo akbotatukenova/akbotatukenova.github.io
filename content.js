@@ -37,6 +37,12 @@ module.exports = {
 
   academics: {
     introduction: "I study how political institutions make decisions, how those decisions reach communities and how countries work together.",
+    mandarinCourses: [
+      { course: "CHN 101: Beginning Mandarin I", result: "A−" },
+      { course: "CHN 102: Beginning Mandarin II", result: "A" },
+      { course: "CHN 201: Intermediate Mandarin I", result: "A" },
+      { course: "CHN 202", result: "Ongoing" }
+    ],
     fields: [
       { title: "Political science", text: "I’m interested in the gap between a policy as written and what people experience when it takes effect. How can we tell whether a policy works for the people it is meant to reach?" },
       { title: "International relations", text: "I want to understand how countries with different priorities negotiate common goals, and how institutions such as the United Nations help them act on those commitments." }
