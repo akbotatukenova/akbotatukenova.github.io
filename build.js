@@ -119,7 +119,8 @@ function certificates() {
 
 function honors() {
   const recognition = "Nazarbayev University honors students who earn a semester GPA of 3.75 or higher at a special Dean’s List ceremony.";
-  const terms = academics.honorsTerms.map(({term, file, note}) => ({
+  const terms = academics.honorsTerms.map(({term, file, note, photos}) => ({
+    photos,
     id: "deans-list-" + term.toLowerCase().replace(/\s+/g, "-"),
     title: "Dean’s List for Academic Excellence", issuer: p.institution, date: term,
     note: [recognition, !file && note].filter(Boolean).join(" "),
@@ -242,4 +243,3 @@ for (const file of ["styles.css","script.js",".nojekyll","assets"]) {
   fs.cpSync(file,path.join("dist", file),{recursive:true});
 }
 console.log("Built " + Object.keys(bodies).length + " HTML pages in dist/.");
-

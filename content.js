@@ -50,7 +50,11 @@ module.exports = {
     // Newest first. Adding a file automatically replaces the ceremony note.
     honorsTerms: [
       { term: "Fall 2026", file: "", note: "I expect to receive my certificate at the ceremony in March or April 2027." },
-      { term: "Spring 2026", file: "assets/documents/deans-list-spring-2026.pdf" }
+      { term: "Spring 2026", file: "assets/documents/deans-list-spring-2026.pdf",
+        photos: [
+          { src: "assets/gallery/Z30_6573.webp", alt: "Akbota Tukenova holding her Spring 2026 Dean’s List certificate on stage" },
+          { src: "assets/gallery/Z30_6341.webp", alt: "A speaker at Nazarbayev University’s Spring 2026 Dean’s List ceremony" }
+        ] }
     ],
     awards: [
       { title: "“Great Potential” Award", issuer: "Association of Political Science Students", date: "2025" }
