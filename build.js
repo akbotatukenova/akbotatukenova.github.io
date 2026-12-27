@@ -95,7 +95,7 @@ function homePage() {
       <p class="lead">${escape(home.introduction)}</p>
       ${buttons([["academics","graduation","Academics"], ["research","book","Research"]])}
     </div>
-    <img class="skyline" src="${asset(home.artwork)}" alt="${escape(home.artworkAlt)}" width="1536" height="1024" fetchpriority="high">
+    <img class="hero-portrait" src="${asset(home.artwork)}" alt="${escape(home.artworkAlt)}" width="1311" height="1536" fetchpriority="high">
   </div></section>
   ${highlights()}
   <section id="about" class="wrap split">

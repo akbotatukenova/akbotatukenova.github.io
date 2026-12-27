@@ -26,8 +26,8 @@ module.exports = {
 
   home: {
     introduction: "I’m an aspiring researcher and a sophomore at Nazarbayev University, majoring in Political Science and International Relations.",
-    artwork: "assets/astana.webp",
-    artworkAlt: "Rose ink illustration of the Bayterek monument and the Astana skyline",
+    artwork: "assets/llc-14_Original.webp",
+    artworkAlt: "Akbota Tukenova in a checked blazer",
     aboutHeading: "About me",
     paragraphs: [
       "How can countries like Kazakhstan keep dialogue open when larger powers disagree? In an article for The Diplomat, Bimal Adhikari and I explored that question through President Tokayev’s remarks at the Antalya Diplomacy Forum.",
