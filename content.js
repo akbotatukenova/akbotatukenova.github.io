@@ -57,7 +57,8 @@ module.exports = {
         ] }
     ],
     awards: [
-      { title: "“Great Potential” Award", issuer: "Association of Political Science Students", date: "2025" }
+      { id: "great-potential", title: "“Great Potential” Award", issuer: "Association of Political Science Students", date: "2025",
+        links: [{ label: "Award certificate", url: "assets/documents/great-potential-2025.pdf" }] }
     ],
     // Certificates appear automatically once added. A preview or a file is optional.
     certificates: [
