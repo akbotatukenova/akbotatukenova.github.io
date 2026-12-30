@@ -129,7 +129,30 @@ function honors() {
   return [...terms, ...academics.awards];
 }
 
+function courseList(courses, className = "") {
+  return `<dl class="course-list ${className}">${each(courses, course => `<div class="course-row">
+    <dt><span class="course-code">${escape(course.code)}</span>${course.title ? `<span class="course-name">${escape(course.title)}</span>` : ""}</dt>
+    <dd class="course-grade">${escape(course.grade)}</dd>
+  </div>`)}</dl>`;
+}
+
+function coursework() {
+  if (!academics.semesters.length) return "";
+  return `<section class="wrap split" id="coursework"><h2>Coursework</h2>
+    <div class="coursework-content">
+      <p class="byline">Nazarbayev University · Completed courses</p>
+      ${each(academics.semesters, semester => `<article class="course-term">
+        <h3>${escape(semester.term)}</h3>
+        ${courseList(semester.courses)}
+      </article>`)}
+    </div>
+  </section>`;
+}
+
 function academicPage() {
+  const mandarinCourses = academics.semesters.slice().reverse()
+    .flatMap(semester => semester.courses.filter(course => course.code.startsWith("CHN ")))
+    .concat(academics.ongoingMandarin);
   return intro("academics", academics, "graduation") + highlights() + `
     <section class="wrap split"><h2>Education</h2><div class="entries">
       <article>${label([p.degree, p.studyPeriod].filter(Boolean).join(" · "))}<h3>${escape(p.program)} (${escape(p.abbreviation)})</h3>
@@ -139,15 +162,12 @@ function academicPage() {
       ${each(honors(), award => record(award, award.note ? `<p>${escape(award.note)}</p>` : ""))}
     </div></section>
     ${certificates()}
+    ${coursework()}
     <section class="wrap split">${title("Fields of", "study")}<div class="entries">
       ${each(academics.fields, f => `<article><h3>${escape(f.title)}</h3><p>${escape(f.text)}</p></article>`)}
       ${p.languages.length ? `<article id="languages"><h3>Languages</h3><p>${escape(p.languages.join(" · "))}</p>
-        <h4 class="byline" style="margin-top:1.25rem">Mandarin coursework at Nazarbayev University</h4>
-        <dl style="margin-top:.5rem; font-size:1rem">
-          ${each(academics.mandarinCourses, item => `<div style="display:flex; justify-content:space-between; gap:1rem; padding:.45rem 0; border-bottom:1px solid var(--line)">
-            <dt>${escape(item.course)}</dt><dd class="byline">${escape(item.result)}</dd>
-          </div>`)}
-        </dl></article>` : ""}
+        <h4 class="mandarin-heading byline">Mandarin coursework at Nazarbayev University</h4>
+        ${courseList(mandarinCourses)}</article>` : ""}
       ${buttons([["research", "book","Explore research"]])}</div>
     </section>`;
 }

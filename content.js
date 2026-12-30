@@ -37,12 +37,35 @@ module.exports = {
 
   academics: {
     introduction: "I study how political institutions make decisions, how those decisions reach communities and how countries work together.",
-    mandarinCourses: [
-      { course: "CHN 101: Beginning Mandarin I", result: "A−" },
-      { course: "CHN 102: Beginning Mandarin II", result: "A" },
-      { course: "CHN 201: Intermediate Mandarin I", result: "A" },
-      { course: "CHN 202", result: "Ongoing" }
+    // Completed courses use the official course titles and grades.
+    semesters: [
+      { term: "Fall 2026", courses: [
+        { code: "WCS 210/ASC 200", title: "Academic Writing, Science Communication, and Media Literacy", grade: "A-" },
+        { code: "CHN 201", title: "Intermediate Mandarin I", grade: "A" },
+        { code: "PLS 120", title: "Introduction to Political Theory", grade: "A" },
+        { code: "PLS 210", title: "Political Science Research Methods", grade: "A" },
+        { code: "HST 243", title: "Soviet History Through Film", grade: "A-" }
+      ] },
+      { term: "Summer 2026", courses: [
+        { code: "ECON 101", title: "Introduction to Microeconomics", grade: "A" },
+        { code: "ANT 110", title: "Introduction to Sociocultural Anthropology", grade: "A" }
+      ] },
+      { term: "Spring 2026", courses: [
+        { code: "CHN 102", title: "Beginning Mandarin II", grade: "A" },
+        { code: "PLS 150", title: "Introduction to International Relations", grade: "A" },
+        { code: "MATH 109", title: "Mathematical Discovery", grade: "A" },
+        { code: "WCS 150", title: "Rhetoric and Composition", grade: "A" }
+      ] },
+      { term: "Fall 2025", courses: [
+        { code: "CHN 101", title: "Beginning Mandarin I", grade: "A-" },
+        { code: "BUS 101", title: "Core Course in Business", grade: "B+" },
+        { code: "HST 100", title: "History of Kazakhstan", grade: "A-" },
+        { code: "PLS 140", title: "Introduction to Comparative Politics", grade: "B" },
+        { code: "PLS 100", title: "Introduction to the Politics of Central Asia", grade: "A-" }
+      ] }
     ],
+    // Add completed grades above and remove the corresponding ongoing entry.
+    ongoingMandarin: [{ code: "CHN 202", title: "", grade: "Ongoing" }],
     fields: [
       { title: "Political science", text: "I’m interested in the gap between a policy as written and what people experience when it takes effect. How can we tell whether a policy works for the people it is meant to reach?" },
       { title: "International relations", text: "I want to understand how countries with different priorities negotiate common goals, and how institutions such as the United Nations help them act on those commitments." }
