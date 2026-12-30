@@ -156,7 +156,8 @@ function academicPage() {
   return intro("academics", academics, "graduation") + highlights() + `
     <section class="wrap split"><h2>Education</h2><div class="entries">
       <article>${label([p.degree, p.studyPeriod].filter(Boolean).join(" · "))}<h3>${escape(p.program)} (${escape(p.abbreviation)})</h3>
-      <p>${escape(p.institution)} · ${escape(p.location)}</p></article>
+      <p>${escape(p.institution)} · ${escape(p.location)}</p>
+      ${academics.semesters.length ? '<p><a class="under" href="#coursework">View completed coursework &amp; grades</a></p>' : ""}</article>
     </div></section>
     <section class="wrap records" id="awards">${title("Awards &", "honors")}<div class="entries">
       ${each(honors(), award => record(award, award.note ? `<p>${escape(award.note)}</p>` : ""))}
